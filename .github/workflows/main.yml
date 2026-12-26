@@ -27,7 +27,7 @@ jobs:
           pip install numpy xarray pyproj rasterio pykrige requests scipy geopandas matplotlib shapely netCDF4
 
       - name: Run UK temperature map
-        run: python "/Hourly Temperature Distribution Map of Taiwan_UK.py"
+        run: python "Hourly Temperature Distribution Map of Taiwan_UK.py"
 
       - name: Run CWA temperature map
         run: python "Hourly Temperature Distribution Map of Taiwan.py"
