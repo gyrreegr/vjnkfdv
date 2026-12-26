@@ -11,7 +11,6 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-
       - uses: actions/checkout@v6.0.3
         with:
           ref: main
@@ -27,26 +26,23 @@ jobs:
           python -m pip install --upgrade pip
           pip install numpy xarray pyproj rasterio pykrige requests scipy geopandas matplotlib shapely netCDF4
 
-      - name: Run Hourly Temperature Distribution Map of Taiwan_UK Processing
-        run: python Hourly Temperature Distribution Map of Taiwan_UK.py
-      - name: Run Hourly Temperature Distribution Map of Taiwan Processing
-        run: python Hourly Temperature Distribution Map of Taiwan.py
-      - name: Run CWA Temp Processing
+      - name: Run UK temperature map
+        run: python "Hourly Temperature Distribution Map of Taiwan_UK.py"
+
+      - name: Run CWA temperature map
+        run: python "Hourly Temperature Distribution Map of Taiwan.py"
+
+      - name: Archive 10 minute CWA data
         run: python download_10min.py
 
-      # push
-      - name: Commit & Push outputs
+      - name: Commit and push generated files
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          git config --global user.name "github-actions[bot]"
-          git config --global user.email "github-actions[bot]@users.noreply.github.com"
-
-          git remote set-url origin \
-          https://x-access-token:${GITHUB_TOKEN}@github.com/${{ github.repository }}.git
-
-          git add outputs/
-
-          git commit -m "Update satellite and radar images [skip ci]" || echo "No changes"
-
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git remote set-url origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${{ github.repository }}.git"
+          git add images/ data/10min/
+          git diff --cached --quiet && echo "No changes to commit" && exit 0
+          git commit -m "Update temperature maps and 10 minute archive [skip ci]"
           git push origin HEAD:main
