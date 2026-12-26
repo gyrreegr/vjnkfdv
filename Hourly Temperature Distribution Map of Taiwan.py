@@ -404,7 +404,7 @@ metadata.sort(key=lambda item: item["timestamp"])
 metadata_path.write_text(json.dumps(metadata, ensure_ascii=False, indent=2), encoding="utf-8")
 for image in OUTPUT_DIR.glob("tempkring_*.png"):
     try:
-        image_time = datetime.strptime(image.name.split("_")[1:7], "%Y_%m_%d_%H_%M_%S").replace(tzinfo=timezone.utc)
+        image_time = datetime.strptime("_".join(image.name.split("_")[1:7]), "%Y_%m_%d_%H_%M_%S").replace(tzinfo=timezone.utc)
         if image_time < cutoff:
             image.unlink()
     except (ValueError, OSError):
