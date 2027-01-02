@@ -1,20 +1,5 @@
 [
   {
-    "timestamp": "2026-12-26T12:06:30.186753+00:00",
-    "file": "tempkring_2026_12_26_12_06_30_uk.png",
-    "kind": "uk"
-  },
-  {
-    "timestamp": "2026-12-26T12:07:26.568146+00:00",
-    "file": "tempkring_2026_12_26_12_07_26_cwa.png",
-    "kind": "cwa"
-  },
-  {
-    "timestamp": "2026-12-26T12:10:46.128499+00:00",
-    "file": "tempkring_2026_12_26_12_10_46_uk.png",
-    "kind": "uk"
-  },
-  {
     "timestamp": "2026-12-26T12:11:44.568197+00:00",
     "file": "tempkring_2026_12_26_12_11_44_cwa.png",
     "kind": "cwa"
@@ -10057,6 +10042,16 @@
   {
     "timestamp": "2027-01-02T12:02:01.797519+00:00",
     "file": "tempkring_2027_01_02_12_02_01_cwa.png",
+    "kind": "cwa"
+  },
+  {
+    "timestamp": "2027-01-02T12:10:51.070307+00:00",
+    "file": "tempkring_2027_01_02_12_10_51_uk.png",
+    "kind": "uk"
+  },
+  {
+    "timestamp": "2027-01-02T12:11:22.036129+00:00",
+    "file": "tempkring_2027_01_02_12_11_22_cwa.png",
     "kind": "cwa"
   }
 ]
